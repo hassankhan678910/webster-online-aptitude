@@ -1,0 +1,157 @@
+﻿@using OnlineApptitudeTest.Data
+@model List<test>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Knowledge Test</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff6600;
+        }
+
+        .timer {
+            text-align: right;
+            font-weight: bold;
+            color: #ff6600;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .options label {
+            display: block;
+            margin: 8px 0;
+            padding: 8px;
+            background: #f8f8f8;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+
+            .options label:hover {
+                background: #ff6600;
+                color: #fff;
+                border-color: #ff6600;
+            }
+
+        button {
+            padding: 12px 25px;
+            background: #ff6600;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 20px auto 0 auto;
+        }
+
+            button:hover {
+                background: #e55a00;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Math Test</h2>
+        <div class="timer" id="timer">5:00</div>
+
+        <form id="gkForm">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var item = Model[i];
+                <div class="question">
+                    <p><strong>Q@(i + 1):</strong> @item.question (@item.marks marks)</p>
+                    <input type="hidden" id="correct@(i + 1)" value="@item.correct_option" />
+                    <div class="options">
+                        <label><input type="radio" name="q@(i + 1)" value="Option A" /> @item.option_a</label>
+                        <label><input type="radio" name="q@(i + 1)" value="Option B" /> @item.option_b</label>
+                        <label><input type="radio" name="q@(i + 1)" value="Option C" /> @item.option_c</label>
+                        <label><input type="radio" name="q@(i + 1)" value="Option D" /> @item.option_d</label>
+                    </div>
+                </div>
+            }
+
+            <button type="submit">Submit Test</button>
+        </form>
+    </div>
+
+    <script>
+        // Timer setup
+        let timeLeft = 5 * 60; // 5 minutes
+        const timerEl = document.getElementById("timer");
+        const interval = setInterval(() => {
+            timeLeft--;
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            timerEl.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                alert("Time is up! You failed the test.");
+                window.location.href = "";
+            }
+        }, 1000);
+
+        // Form submission
+        document.getElementById("gkForm").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            let totalQuestions = @Model.Count;
+            let points = 0;
+
+            for(let i = 1; i <= totalQuestions; i++){
+                const radios = document.getElementsByName("q" + i);
+                let selected = "";
+                for(let r of radios){
+                    if(r.checked){
+                        selected = r.value;
+                        break;
+                    }
+                }
+                const correct = document.getElementById("correct" + i).value;
+                if(selected === correct){
+                    points++;
+                }
+            }
+
+            if(points >= 3){ // pass condition
+                const urlParams = new URLSearchParams(window.location.search);
+                const candidateId = urlParams.get("id") || "/Home/login";
+                alert(`You passed! You scored ${points}/${totalQuestions}. Redirecting to computer Test...`);
+                window.location.href = `/Home/computerTest?id=${candidateId}`;
+            }
+            else {
+                alert(`You failed! You scored ${points}/${totalQuestions}.`);
+                window.location.href = "/Home/login";
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+﻿@using OnlineApptitudeTest.Data
+@model candidate
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Aptitude Test</title>
+    <link rel="stylesheet" href="stlyle.css">
+</head>
+
+<body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 60px;
+            background: white;
+            border-bottom: 2px solid #ff5722;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #ff5722;
+        }
+
+            .logo span {
+                color: black;
+            }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+            .nav-links li {
+                margin-left: 25px;
+            }
+
+            .nav-links a {
+                text-decoration: none;
+                color: black;
+                font-weight: bold;
+            }
+
+                .nav-links a:hover {
+                    color: #ff5722;
+                }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 60px;
+            background: #fff7f0;
+        }
+
+        .hero-text {
+            max-width: 500px;
+        }
+
+            .hero-text h1 {
+                font-size: 42px;
+            }
+
+                .hero-text h1 span {
+                    color: #ff5722;
+                }
+
+            .hero-text p {
+                margin: 20px 0;
+                font-size: 18px;
+                color: #555;
+            }
+
+        .btn {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #ff5722;
+            border: 2px solid #ff5722;
+            padding: 10px 22px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .hero-image img {
+            width: 320px;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 60px;
+            text-align: center;
+        }
+
+            .categories h2 {
+                font-size: 32px;
+                margin-bottom: 40px;
+                color: #ff5722;
+            }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #ff5722;
+            padding: 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            .card:hover {
+                background: #ff5722;
+                color: white;
+            }
+
+        /* Footer */
+        footer {
+            background: #ff5722;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }</style>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Aptitude<span>Test</span></div>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Welcome <span>@Model.name</span></h1>
+            <p>
+                Practice quantitative, logical, verbal & reasoning aptitude tests
+                and prepare for exams & interviews.
+            </p>
+          
+                            
+            <a href="@Url.Action("gktest","Home", new {id=Model.Id})"> <button class="btn">Start Test</button></a>
+                         
+        </div>
+
+        <div class="hero-image">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="test">
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <h2>Test Categories</h2>
+
+        <div class="cards">
+            <div class="card">Mathematics</div>
+            <div class="card">General Knowledge</div>
+            <div class="card">Computer Science</div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 AptitudeTest. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>
